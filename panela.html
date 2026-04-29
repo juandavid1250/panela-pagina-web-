@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panela - Oro Dulce de América Latina</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.8;
+            color: #333;
+            background-color: #fff;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #8B4513 0%, #D4A574 100%);
+            color: white;
+            padding: 80px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero h1 {
+            font-size: 4em;
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero p {
+            font-size: 1.4em;
+            margin-bottom: 30px;
+            font-style: italic;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-btn {
+            background: white;
+            color: #8B4513;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+
+        .section {
+            margin-bottom: 80px;
+        }
+
+        .section h2 {
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            color: #8B4513;
+            border-bottom: 3px solid #D4A574;
+            padding-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: #f5f5f5;
+            padding: 30px;
+            border-radius: 12px;
+            border-left: 5px solid #D4A574;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(139, 69, 19, 0.15);
+        }
+
+        .card h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: #8B4513;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .benefits {
+            background: rgba(212, 165, 116, 0.1);
+            padding: 50px;
+            border-radius: 12px;
+            margin: 40px 0;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .benefit-item {
+            text-align: center;
+        }
+
+        .benefit-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .benefit-item h4 {
+            color: #8B4513;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .benefit-item p {
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        .process {
+            background: #f5f5f5;
+            padding: 40px;
+            border-radius: 12px;
+            margin: 40px 0;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .step {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px solid #D4A574;
+            position: relative;
+        }
+
+        .step-number {
+            background: #8B4513;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .step h4 {
+            color: #8B4513;
+            margin-bottom: 10px;
+        }
+
+        .step p {
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .recipes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .recipe-card {
+            background: #f5f5f5;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .recipe-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .recipe-header {
+            background: linear-gradient(135deg, #D4A574 0%, #8B4513 100%);
+            color: white;
+            padding: 25px;
+        }
+
+        .recipe-header h3 {
+            font-size: 1.4em;
+            margin-bottom: 5px;
+        }
+
+        .recipe-content {
+            padding: 25px;
+        }
+
+        .recipe-content ul {
+            list-style: none;
+            margin-bottom: 15px;
+        }
+
+        .recipe-content li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            color: #666;
+        }
+
+        .recipe-content li:before {
+            content: '♦';
+            position: absolute;
+            left: 0;
+            color: #D4A574;
+        }
+
+        footer {
+            background: #8B4513;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 60px;
+            font-size: 0.95em;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5em;
+            }
+
+            .hero p {
+                font-size: 1.1em;
+            }
+
+            .section h2 {
+                font-size: 2em;
+            }
+
+            .container {
+                padding: 40px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1>🍯 PANELA</h1>
+        <p>El oro dulce de América Latina</p>
+        <button class="hero-btn">Descubre más</button>
+    </div>
+
+    <div class="container">
+        <div class="section">
+            <h2>¿Qué es la Panela?</h2>
+            <p style="font-size: 1.1em; color: #666; line-height: 1.8;">
+                La panela es un edulcorante natural integral producido a partir del jugo de la caña de azúcar. Diferente del azúcar refinada, la panela conserva todos los nutrientes y minerales que contiene la caña: calcio, potasio, zinc, magnesio, hierro y vitaminas del complejo B. Es elaborada artesanalmente mediante la evaporación y concentración del guarapo en las trapiches tradicionales, un proceso que ha permanecido prácticamente igual durante siglos.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>Beneficios Nutricionales</h2>
+            <div class="benefits">
+                <h3 style="color: #8B4513; margin-bottom: 30px;">Por qué elegir panela</h3>
+                <div class="benefits-grid">
+                    <div class="benefit-item">
+                        <div class="benefit-icon">💪</div>
+                        <h4>Energía Natural</h4>
+                        <p>Proporciona carbohidratos complejos para energía sostenida</p>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">🦴</div>
+                        <h4>Minerales</h4>
+                        <p>Rica en calcio, potasio y magnesio para huesos fuertes</p>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">🧠</div>
+                        <h4>Concentración</h4>
+                        <p>Vitaminas B que favorecen el sistema nervioso</p>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">❤️</div>
+                        <h4>Antioxidantes</h4>
+                        <p>Contiene polifenoles beneficiosos para la salud</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Proceso de Elaboración</h2>
+            <div class="process">
+                <h3 style="color: #8B4513; margin-bottom: 30px;">De la caña a tu mesa</h3>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h4>Cosecha</h4>
+                        <p>Corte de caña de azúcar madura</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h4>Molida</h4>
+                        <p>Extracción del jugo en el trapiche</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h4>Cocción</h4>
+                        <p>Evaporación del guarapo en calderas</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <h4>Moldeo</h4>
+                        <p>Vertido en moldes para enfriar</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <h4>Empaque</h4>
+                        <p>Almacenamiento y distribución</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Usos y Recetas</h2>
+            <div class="recipes">
+                <div class="recipe-card">
+                    <div class="recipe-header">
+                        <h3>Aguapanela</h3>
+                        <p style="font-style: italic;">Bebida tradicional refrescante</p>
+                    </div>
+                    <div class="recipe-content">
+                        <ul>
+                            <li>1 taza de agua caliente</li>
+                            <li>1 trozo de panela (40g)</li>
+                            <li>Jugo de limón al gusto</li>
+                            <li>Canela (opcional)</li>
+                        </ul>
+                        <p><strong>Preparación:</strong> Disolver la panela en agua caliente, añadir limón y servir</p>
+                    </div>
+                </div>
+
+                <div class="recipe-card">
+                    <div class="recipe-header">
+                        <h3>Dulce de Panela</h3>
+                        <p style="font-style: italic;">Postre clásico colombiano</p>
+                    </div>
+                    <div class="recipe-content">
+                        <ul>
+                            <li>500g de panela rallada</li>
+                            <li>1 coco rallado</li>
+                            <li>1 pizca de sal</li>
+                            <li>Canela en polvo</li>
+                        </ul>
+                        <p><strong>Preparación:</strong> Mezclar ingredientes y cocinar hasta punto de bola</p>
+                    </div>
+                </div>
+
+                <div class="recipe-card">
+                    <div class="recipe-header">
+                        <h3>Atole de Panela</h3>
+                        <p style="font-style: italic;">Bebida espesa y nutritiva</p>
+                    </div>
+                    <div class="recipe-content">
+                        <ul>
+                            <li>1L de leche</li>
+                            <li>150g de panela</li>
+                            <li>2 cucharadas de maicena</li>
+                            <li>Vainilla</li>
+                        </ul>
+                        <p><strong>Preparación:</strong> Disolver maicena, calentar leche y panela, mezclar</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Datos Interesantes</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>🌍 Tradición Ancestral</h3>
+                    <p>La panela se elabora desde hace más de 500 años en América Latina, usando métodos prácticamente idénticos a los originales.</p>
+                </div>
+                <div class="card">
+                    <h3>🌱 Sostenibilidad</h3>
+                    <p>Los residuos de la producción (bagazo) se reutilizan como combustible y fertilizante, creando un ciclo totalmente sostenible.</p>
+                </div>
+                <div class="card">
+                    <h3>👨‍🌾 Empleos Rurales</h3>
+                    <p>Millones de familias en Colombia, Guatemala, Perú y otros países viven de la producción y comercio de panela.</p>
+                </div>
+                <div class="card">
+                    <h3>⚖️ Ventaja Nutricional</h3>
+                    <p>A diferencia del azúcar blanca, la panela retiene 50 veces más minerales y vitaminas del proceso de refinación.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Panela - El Sabor Auténtico de América Latina | Cultivado con tradición y amor</p>
+    </footer>
+
+    <script>
+        document.querySelector('.hero-btn').addEventListener('click', function() {
+            document.querySelector('.section').scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
